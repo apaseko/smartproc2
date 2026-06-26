@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Банкомат - Выдача перевода</title>
+  <link rel="stylesheet" href="index.css">
+  <!-- Import Montserrat Google Font for modern kiosk typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Kiosk Viewport Wrapper (1080x1920 aspect ratio) -->
+  <div id="kiosk-container" class="kiosk-container">
+
+    <!-- Screen 1: Выберите тип операции (Start Screen) -->
+    <div id="screen-1" class="screen active">
+      <div class="card">
+        <!-- Header Logos -->
+        <div class="header">
+          <div class="logo-box">
+            <img src="assets/logo_agrobankPNG.png" alt="Agrobank" class="logo-img">
+          </div>
+          <div class="logo-box">
+            <img src="assets/logo_pullyPNG.png" alt="Pully" class="logo-img">
+          </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-body center-content">
+          <h1 class="screen-title text-center">Выберите тип<br>операции</h1>
+
+          <!-- Primary Kiosk Button -->
+          <button id="btn-cash-out" class="kiosk-btn primary-btn btn-ripple">
+            Выдача перевода
+          </button>
+        </div>
+
+        <!-- Footer / Agreement -->
+        <div class="footer">
+          <p class="agreement-text text-center">
+            Нажимая продолжить вы соглашаетесь на<br>
+            обработку ваших данных. <span id="link-offer" class="green-link">Оферта пользователя</span>
+          </p>
+        </div>
+      </div>
+      <!-- Kiosk Outer Footer -->
+      <div class="kiosk-outer-footer">
+        Powere by JSC "Payfintech" При поддержке AO "Payfintech" АЖ "Payfintech" <br>
+        ёрдамида ишлаб чикилган
+      </div>
+    </div>
+
+    <!-- Screen 2: Оферта пользователя (User Offer Document) -->
+    <div id="screen-2" class="screen">
+      <div class="card relative-card">
+        <!-- Close button sticking out to the right -->
+        <div id="btn-close-offer" class="side-tab side-tab-right btn-ripple">
+          <!-- White Close X Icon -->
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </div>
+
+        <div class="content-body flex-column">
+          <h1 class="screen-title mt-4">Оферта<br>пользователя</h1>
+
+          <!-- Scrollable Terms Agreement Container -->
+          <div class="scroll-container">
+            <div class="scroll-content">
+              <h3>1. ПРЕДМЕТ СОГЛАШЕНИЯ</h3>
+              <p><strong>1.1.</strong> Сервис предоставляет техническую возможность для зачисления денежных средств,
+                отправленных третьими лицами (Отправителями), на счет или карту Получателя.</p>
+              <p><strong>1.2.</strong> Нажимая кнопку «Принять перевод» или иным образом подтверждая операцию,
+                Получатель соглашается со всеми условиями настоящего Соглашения без каких-либо оговорок.</p>
+
+              <h3>2. ПРАВА И ОБЯЗАННОСТИ ПОЛУЧАТЕЛЯ</h3>
+              <ul>
+                <li><strong>Идентификация:</strong> Получатель обязуется предоставить достоверные данные (ФИО, номер
+                  телефона, реквизиты карты) для успешного завершения транзакции.</li>
+                <li><strong>Законность:</strong> Получатель подтверждает, что ожидаемый перевод не связан с ведением
+                  незаконной предпринимательской деятельности, отмыванием доходов или финансированием запрещенных
+                  организаций.</li>
+                <li><strong>Налоги:</strong> Получатель самостоятельно несет ответственность за уплату любых налогов и
+                  сборов, предусмотренных законодательством его страны в связи с получением данных средств.</li>
+              </ul>
+
+              <h3>3. ПОРЯДОК ОПЕРАЦИИ</h3>
+              <p><strong>3.1.</strong> Зачисление средств производится после успешной проверки данных Отправителя и
+                Получателя внутренней системой безопасности.</p>
+              <p><strong>3.2.</strong> Сроки: Обычно перевод занимает от 30 секунд до 3 рабочих дней (зависит от
+                банка-эмитента).</p>
+              <p><strong>3.3.</strong> Комиссии: Если иное не указано в интерфейсе, комиссию за перевод оплачивает
+                Отправитель.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Kiosk Outer Footer -->
+      <div class="kiosk-outer-footer">
+        Powere by JSC "Payfintech" При поддержке AO "Payfintech" АЖ "Payfintech" <br>
+        ёрдамида ишлаб чикилган
+      </div>
+    </div>
+
+    <!-- Screen 3: Перевод найден (Transfer Details Found) -->
+    <div id="screen-3" class="screen">
+      <div class="card relative-card">
+        <!-- Home button sticking out to the left -->
+        <div id="btn-home" class="side-tab side-tab-left btn-ripple">
+          <!-- White Home House Icon -->
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </div>
+
+        <!-- Header Logos -->
+        <div class="header">
+          <div class="logo-box">
+            <img src="assets/logo_agrobankPNG.png" alt="Agrobank" class="logo-img">
+          </div>
+          <div class="logo-box">
+            <img src="assets/logo_pullyPNG.png" alt="Pully" class="logo-img">
+          </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-body flex-column align-items-center">
+          <h1 class="screen-title text-center mt-3">Перевод найден</h1>
+          <p class="subtitle text-center">Для получения перевода пройдите идентификацию</p>
+
+          <!-- Transaction Details Inner Card -->
+          <div class="details-card">
+            <div class="details-row">
+              <span class="details-label">Сумма</span>
+              <span class="details-value font-bold">$252</span>
+            </div>
+            <div class="details-row">
+              <span class="details-label">Откуда</span>
+              <span class="details-value font-bold">Россия</span>
+            </div>
+          </div>
+
+          <!-- Continue Action Button -->
+          <button id="btn-continue" class="kiosk-btn continue-btn btn-ripple">
+            Продолжить
+            <svg class="btn-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Partner Footer inside the white card -->
+        <div class="partner-footer">
+          <div class="partner-logo-container">
+            <img src="assets/logo_agrobankPNG.png" alt="Agrobank" class="partner-logo-img">
+          </div>
+          <div class="partner-divider"></div>
+          <span class="partner-text">Партнёр по выдаче</span>
+        </div>
+      </div>
+      <!-- Kiosk Outer Footer -->
+      <div class="kiosk-outer-footer">
+        Powere by JSC "Payfintech" При поддержке AO "Payfintech" АЖ "Payfintech" <br>
+        ёрдамида ишлаб чикилган
+      </div>
+
+    </div>
+
+    <!-- Screen 4: Выполняется запрос в банк (Query Loading Screen) -->
+    <div id="screen-4" class="screen">
+      <div class="card">
+        <!-- Header Logos -->
+        <div class="header">
+          <div class="logo-box">
+            <img src="assets/logo_agrobankPNG.png" alt="Agrobank" class="logo-img">
+          </div>
+          <div class="logo-box">
+            <img src="assets/logo_pullyPNG.png" alt="Pully" class="logo-img">
+          </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-body flex-column align-items-center justify-content-center">
+          <h1 class="screen-title text-center mt-3">Выполняется запрос<br>в банк</h1>
+
+          <!-- Bank Processing Illustration Area -->
+          <div class="illustration-container">
+            <img src="assets/bank_illustrationPNG.png" alt="ATM to Bank Query" class="bank-illustration">
+          </div>
+
+          <!-- Premium Micro-Animation Loader -->
+          <div class="premium-loader">
+            <div class="loader-dot"></div>
+            <div class="loader-dot"></div>
+            <div class="loader-dot"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Kiosk Outer Footer -->
+      <div class="kiosk-outer-footer">
+        Powere by JSC "Payfintech" При поддержке AO "Payfintech" АЖ "Payfintech" <br>
+        ёрдамида ишлаб чикилган
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Kiosk Controller JavaScript -->
+  <script src="index.js"></script>
+</body>
+
+</html>
